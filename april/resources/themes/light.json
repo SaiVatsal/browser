@@ -1,0 +1,40 @@
+
+{
+  "name": "Daylight",
+  "colors": {
+    "background": "#ffffff",
+    "surface": "#f6f8fa",
+    "surfaceHover": "#eaeef2",
+    "primary": "#0969da",
+    "primaryHover": "#0550ae",
+    "accent": "#cf222e",
+    "success": "#1a7f37",
+    "warning": "#9a6700",
+    "danger": "#cf222e",
+    "text": "#1f2328",
+    "textSecondary": "#656d76",
+    "textMuted": "#8b949e",
+    "border": "#d0d7de",
+    "borderLight": "#e6eaef",
+    "tabActive": "#0969da",
+    "tabHover": "#eaeef2",
+    "tabBar": "#f6f8fa",
+    "urlBar": "#f6f8fa",
+    "urlBarFocus": "#ffffff",
+    "scrollbar": "#c1c8cf",
+    "scrollbarHover": "#8b949e",
+    "shadow": "rgba(31, 35, 40, 0.12)"
+  },
+  "font": {
+    "family": "Segoe UI, Inter, system-ui, sans-serif",
+    "size": 13,
+    "monoFamily": "Cascadia Code, Consolas, monospace"
+  },
+  "borderRadius": 8,
+  "sounds": {
+    "enabled": true,
+    "tabOpen": "sounds/tab_open.wav",
+    "tabClose": "sounds/tab_close.wav",
+    "click": "sounds/click.wav"
+  }
+}
