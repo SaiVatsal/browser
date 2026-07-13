@@ -44,6 +44,7 @@ class BrowserWindow(QMainWindow):
         self._theme = theme
         self._store = store
         self._home_url = "https://duckduckgo.com"
+        self._connected_view = None  # Track which view has signals connected
 
         self.setWindowTitle("April")
         self.setMinimumSize(1024, 700)
@@ -315,6 +316,22 @@ class BrowserWindow(QMainWindow):
     # ── Tab Events ────────────────────────────────────────────────────
 
     def _on_tab_switched(self, index: int):
+        # Disconnect signals from the previous view to prevent accumulation
+        if self._connected_view is not None:
+            try:
+                self._connected_view.urlChanged.disconnect(self._url_bar.set_url)
+            except (TypeError, RuntimeError):
+                pass
+            try:
+                self._connected_view.titleChanged.disconnect(self._on_title_update)
+            except (TypeError, RuntimeError):
+                pass
+            try:
+                self._connected_view.loadProgress.disconnect(self._url_bar.set_progress)
+            except (TypeError, RuntimeError):
+                pass
+            self._connected_view = None
+
         view = self._tab_manager.current_view()
         if view:
             url = view.url()
@@ -322,10 +339,12 @@ class BrowserWindow(QMainWindow):
             title = view.title() or "April"
             self.setWindowTitle(f"{title} — April")
             view.urlChanged.connect(self._url_bar.set_url)
-            view.titleChanged.connect(
-                lambda t: self.setWindowTitle(f"{t} — April")
-            )
+            view.titleChanged.connect(self._on_title_update)
             view.loadProgress.connect(self._url_bar.set_progress)
+            self._connected_view = view
+
+    def _on_title_update(self, title: str):
+        self.setWindowTitle(f"{title} — April")
 
     def _update_tab_count(self, count: int):
         self._tab_count_label.setText(f" {count} ")

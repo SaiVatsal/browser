@@ -107,6 +107,12 @@ QWidget {{
     color: {c('text')};
 }}
 
+/* QWebEngineView must NOT inherit transparent background —
+   it breaks Chromium's GPU compositor and causes blank pages */
+QWebEngineView {{
+    background-color: {c('background')};
+}}
+
 /* ── Menu Bar ───────────────────────────────────────────────── */
 QMenuBar {{
     background-color: {c('surface')};

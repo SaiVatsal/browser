@@ -12,7 +12,7 @@ from PyQt6.QtCore import Qt, QUrl, pyqtSignal
 from PyQt6.QtGui import QAction, QKeyEvent
 from PyQt6.QtWidgets import QMenu
 from PyQt6.QtWebEngineWidgets import QWebEngineView
-from PyQt6.QtWebEngineCore import QWebEngineSettings
+from PyQt6.QtWebEngineCore import QWebEngineSettings, QWebEnginePage
 
 from april.security import is_debug_key, harden_web_settings
 from april.web_page import AprilWebPage
@@ -40,6 +40,10 @@ class AprilWebView(QWebEngineView):
 
         # Apply security settings
         harden_web_settings(self.settings())
+
+        # Ensure opaque background — prevents blank rendering when
+        # parent QWidget has transparent background via QSS
+        self.setAttribute(Qt.WidgetAttribute.WA_OpaquePaintEvent, True)
 
         # Track state
         self._is_suspended = False
